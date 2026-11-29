@@ -1,0 +1,22 @@
+name: Bash lab validation
+on:
+  push:
+    paths:
+      - 'labs/**'
+      - '.github/workflows/bash-validation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Bash syntax
+        run: find labs -type f -name '*.sh' -print0 | xargs -0 -r -n1 bash -n
+      - name: Execute Lab 01
+        working-directory: labs/lab-01-getting-started-with-bash-scripting
+        run: |
+          for script in *.sh; do
+            bash "$script"
+          done

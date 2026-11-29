@@ -3,3 +3,6 @@
 .env.*
 *.key
 *.pem
+# Lab-generated outputs
+labs/lab-04-implementing-loops/test_file_*.txt
+labs/lab-06-io-redirection/*.txt

@@ -1,0 +1,5 @@
+Line 1: Welcome to Bash scripting
+Line 2: Learning loops is essential
+Line 3: While loops read conditions
+Line 4: This is practical knowledge
+Line 5: Keep practicing regularly

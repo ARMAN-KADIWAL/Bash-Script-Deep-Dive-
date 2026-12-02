@@ -2,7 +2,7 @@ name: Bash lab validation
 on:
   push:
     paths:
-      - 'labs/**'
+      - 'Lab */**'
       - '.github/workflows/bash-validation.yml'
   workflow_dispatch:
 permissions:
@@ -14,9 +14,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Check Bash syntax
-        run: find labs -type f -name '*.sh' -print0 | xargs -0 -r -n1 bash -n
+        run: find . -type f -name '*.sh' -print0 | xargs -0 -r -n1 bash -n
       - name: Execute Lab 01
-        working-directory: labs/lab-01-getting-started-with-bash-scripting
+        working-directory: 'Lab 1'
         run: |
           for script in *.sh; do
             bash "$script"
@@ -27,8 +27,8 @@ jobs:
           set -euo pipefail
           workspace=$(mktemp -d)
           trap 'rm -rf -- "$workspace"' EXIT
-          cp -r labs/lab-0[3-6]-* "$workspace/"
-          cd "$workspace/lab-03-using-conditional-statements"
+          cp -r "Lab 3" "Lab 4" "Lab 5" "Lab 6" "$workspace/"
+          cd "$workspace/Lab 3"
           for value in 24 15 -8 -7 0 08 -09 -0; do
             printf '%s\n' "$value" | bash conditionals.sh > result.txt
             grep -Fq 'Cleanup completed successfully' result.txt
@@ -36,7 +36,7 @@ jobs:
           for value in abc 3.14 '' 999999999999999999999; do
             if printf '%s\n' "$value" | bash conditionals.sh; then exit 1; fi
           done
-          cd "$workspace/lab-04-implementing-loops"
+          cd "$workspace/Lab 4"
           printf 'hello\nexit\n' | timeout 20 bash loops.sh > result.txt
           grep -Fq 'Total lines processed: 5' result.txt
           timeout 20 bash loops.sh </dev/null > result.txt
@@ -46,12 +46,12 @@ jobs:
           grep -Fq 'Total lines in test_file_5.txt: 2' processor.log
           timeout 20 bash system_monitor.sh > monitor.log
           grep -Fq 'Monitoring Cycle 3' monitor.log
-          cd "$workspace/lab-05-functions-and-arrays"
+          cd "$workspace/Lab 5"
           bash func_arrays.sh > result.txt
           grep -Fq 'Passed: 11' result.txt
           grep -Fq 'Failed: 0' result.txt
           bash optional_enhancements.sh
-          cd "$workspace/lab-06-io-redirection"
+          cd "$workspace/Lab 6"
           bash io_redirection.sh > stdout.log 2> stderr.log
           grep -Fxq '385' stdout.log
           grep -Fq 'Sum: 55' stdout.log
@@ -61,3 +61,14 @@ jobs:
           grep -Fq 'ERROR: Found error in line: error_line' demo_error.txt
           printf '2\n4\n6\n8\n10\n' | diff - doubled_numbers.txt
           bash test_redirection.sh
+      - name: Validate Labs 07–10
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash "Lab 7/test_backup.sh"
+          base="$PWD/Lab 8/file_ops.sh"
+          work=$(mktemp -d)
+          trap 'rm -rf -- "$work"' EXIT
+          (cd "$work"; bash "$base"; source "$base"; create_workspace; create_sample_files; if safe_copy "$WORK/in/file1.txt" "$WORK/in/config.txt"; then exit 1; fi; if safe_move "$WORK/in/file1.txt" "$WORK/in/config.txt"; then exit 1; fi)
+          bash "Lab 9/test_log_rotation.sh"
+          bash "Lab 10/test_file_maint.sh"

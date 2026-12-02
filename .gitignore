@@ -4,5 +4,10 @@
 *.key
 *.pem
 # Lab-generated outputs
-labs/lab-04-implementing-loops/test_file_*.txt
-labs/lab-06-io-redirection/*.txt
+Lab 4/test_file_*.txt
+Lab 6/*.txt
+# Generated lab data
+Lab 7/backups/
+Lab 8/work.*/
+*.tgz
+*.gz

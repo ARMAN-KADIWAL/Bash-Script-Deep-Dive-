@@ -1,3 +1,19 @@
+*.log
+.env
+.env.*
+*.key
+*.pem
+id_rsa*
+authorized_keys
+
+# Lab-generated outputs
+Lab 4/test_file_*.txt
+Lab 6/*.txt
+Lab 7/backups/
+Lab 8/work.*
+*.tgz
+*.gz
+*.tar
 
 # Runtime files created by newer labs
 **/.runtime/
@@ -7,3 +23,5 @@
 **/test-tmp/
 **/health-report.json
 **/secure-report.json
+**/docker-backups/
+**/registry-data/

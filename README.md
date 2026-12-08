@@ -6,7 +6,7 @@
   <img alt="Learning" src="https://img.shields.io/badge/Status-In_Progress-1F6FEB?style=for-the-badge" />
 </p>
 
-A practical Bash learning portfolio, progressing from basic shell commands to text processing, automation, process management, security, performance and script distribution. The repository contains independent learning implementations and notes, not an official course handout.
+A practical Bash learning portfolio covering shell fundamentals, text processing, automation, process management, security, performance, script distribution and an advanced Docker automation track. The repository contains independent learning implementations and notes, not an official course handout.
 
 ## Lab index
 
@@ -40,6 +40,24 @@ A practical Bash learning portfolio, progressing from basic shell commands to te
 
 **Coverage note:** Lab 02 is not included because its Bash lab material was not supplied. It has not been renumbered or filled with an assumed exercise.
 
+## Advanced Docker + Bash track
+
+These advanced labs build on the numbered Bash fundamentals and focus on Docker automation, local infrastructure, scheduled operations and deployment workflows. They use a separate A.1–A.10 folder series so the existing Lab 1–26 folders are not renumbered.
+
+| Advanced lab | Topics | Folder |
+|---|---|---|
+| A.1 — Configure Linux Environment for Bash Scripting and Docker | SSH access, system packages, Docker and development workspace | [A.1](A.1/) |
+| A.2 — Bash Scripts for Docker Container Management | Pull images, run Nginx and clean up a named container | [A.2](A.2/) |
+| A.3 — Conditional Docker Container Status Management | Detect running, stopped and missing containers | [A.3](A.3/) |
+| A.4 — Bash Loop Structures for Docker Image Management | List images and interactively select images for removal | [A.4](A.4/) |
+| A.5 — Dynamic User Input for Docker Operations | Validate image references, pull images and optionally run containers | [A.5](A.5/) |
+| A.6 — Modular Docker Operations with Bash Functions | Reusable pull, run, stop and status functions | [A.6](A.6/) |
+| A.7 — Automate Docker Operations with Cron Jobs | Container backups, health checks, retention and marked cron entries | [A.7](A.7/) |
+| A.8 — Orchestrating Local Infrastructure with Docker and Bash Scripts | Local deployment, SSH key setup and remote Docker commands | [A.8](A.8/) |
+| A.9 — Master Bash Error Handling for Docker Operations | Strict mode, error traps and failure demonstrations | [A.9](A.9/) |
+| A.10 — Continuous Deployment with Bash, Docker and a Local Registry | Build/push, health checks, deployment and rollback | [A.10](A.10/) |
+
+Each advanced folder contains a lab README, runnable scripts and a mock-based test where useful. Most destructive or host-changing actions are explicit: package installation requires --apply, cron changes require install, and cleanup scripts target only the lab's named resources.
 ## Quick start
 
 Use a Linux terminal with Bash and standard Linux utilities.

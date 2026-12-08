@@ -47,3 +47,26 @@
 - Lab 22 targets are simulated labels; no network requests are made.
 - Lab 26 install/uninstall was tested under a temporary HOME directory, not the user's actual profile.
 - Lab 02 remains absent because its source material was not supplied.
+## Advanced Docker + Bash labs (A.1–A.10)
+
+| Lab | Main implementation | Local validation |
+|---|---|---|
+| [A.1 — Linux/Docker environment](../A.1/) | Setup preview/apply script, non-overwriting SSH key helper, environment verifier | Preview and key-helper checks passed with temporary HOME and mocked ssh-keygen |
+| [A.2 — Docker container management](../A.2/) | Nginx image pull, named container run/start and scoped cleanup | Mocked Docker pull, create and cleanup paths passed |
+| [A.3 — Conditional container states](../A.3/) | Missing/stopped/running container branches | All three branches passed with mock Docker |
+| [A.4 — Image loops](../A.4/) | Image listing and interactive image selection/removal | Listing, numbered-selection and confirmation paths passed with mock Docker |
+| [A.5 — Dynamic Docker input](../A.5/) | Image-reference validation, pull and optional container run | Valid input, optional skip and empty-input rejection passed |
+| [A.6 — Docker functions](../A.6/) | Reusable Docker function library and main workflow | Workflow path passed with mock Docker |
+| [A.7 — Docker backup and cron](../A.7/) | Container image/data archives, health check and marked cron install/uninstall | Backup artifacts created; cron install/uninstall preserved an unrelated entry using mocks |
+| [A.8 — Local infrastructure/SSH](../A.8/) | Local deployment, SSH key preparation, remote command script and scoped cleanup | Deployment and SSH call paths passed with mocked Docker, curl, ssh and ssh-keygen |
+| [A.9 — Docker error handling](../A.9/) | Intentional local-only failure, ERR trap and working example | Error trap path passed with mock Docker |
+| [A.10 — Local registry CD](../A.10/) | Registry setup, build/push, deployment, health check and rollback | Syntax, version validation, replacement deployment and manual rollback paths passed with mocks |
+
+### Advanced track validation notes
+
+- All 39 Bash scripts in A.1–A.10 passed bash -n.
+- All 13 lab test scripts passed in an isolated local test run.
+- Docker, SSH, curl, crontab and sleep were mocked for the tests. No real Docker image was pulled, no registry was exposed, no actual SSH session was opened, and no real crontab was modified.
+- A.1 setup was run in preview mode only. Package installation and service enablement were not applied to the host.
+- The scripts have not been executed in the original Al Nafi cloud terminal. Run the lab workflows there to verify compatibility with that machine's Docker, SSH and systemd configuration.
+- The local Docker registry example is intended for a trusted lab machine only; its README documents that it has no TLS or authentication configured.

@@ -1,0 +1,13 @@
+[Unit]
+Description=Ops Mini Suite demo worker
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/bin/bash /absolute/path/to/Lab-17/worker.sh
+Restart=on-failure
+RestartSec=5
+User=REPLACE_WITH_NON_ROOT_USER
+
+[Install]
+WantedBy=multi-user.target

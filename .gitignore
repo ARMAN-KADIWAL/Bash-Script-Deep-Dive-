@@ -1,13 +1,9 @@
-*.log
-.env
-.env.*
-*.key
-*.pem
-# Lab-generated outputs
-Lab 4/test_file_*.txt
-Lab 6/*.txt
-# Generated lab data
-Lab 7/backups/
-Lab 8/work.*/
-*.tgz
-*.gz
+
+# Runtime files created by newer labs
+**/.runtime/
+**/reports/
+**/dist/
+**/tmp-demo*/
+**/test-tmp/
+**/health-report.json
+**/secure-report.json

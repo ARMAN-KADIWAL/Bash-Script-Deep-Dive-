@@ -1,0 +1,20 @@
+John Doe 25 john.doe@email.com
+Jane Smith 30 jane.smith@email.com
+Bob Johnson 22 bob.johnson@email.com
+Alice Brown 28 alice.brown@email.com
+Charlie Wilson 35 charlie.wilson@email.com
+David Miller 29 david.miller@email.com
+Emma Davis 26 emma.davis@email.com
+Frank Taylor 31 frank.taylor@email.com
+Grace Lee 24 grace.lee@email.com
+Henry Clark 33 henry.clark@email.com
+John Doe 25 john.doe@email.com
+Jane Smith 30 jane.smith@email.com
+Bob Johnson 22 bob.johnson@email.com
+Alice Brown 28 alice.brown@email.com
+Charlie Wilson 35 charlie.wilson@email.com
+Programming is fun and exciting
+Linux commands are powerful tools
+Text processing makes data analysis easier
+Bash scripting automates repetitive tasks
+Open source software rocks

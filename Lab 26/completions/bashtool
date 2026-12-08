@@ -1,0 +1,6 @@
+_bashtool_completion() {
+  local cur
+  cur="${COMP_WORDS[COMP_CWORD]}"
+  COMPREPLY=( $(compgen -W "--help --version template validate" -- "$cur") )
+}
+complete -F _bashtool_completion bashtool

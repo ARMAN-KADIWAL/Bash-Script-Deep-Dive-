@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+ROOT_DIR="$(cd -- "$SCRIPT_DIR/.." && pwd)"
+# shellcheck source=../lib/common.sh
+source "$ROOT_DIR/lib/common.sh"
+VERSION="1.0.0"
+usage() {
+  cat <<'USAGE'
+Usage: bashtool COMMAND [ARGS]
+  template FILE   Create a safe Bash script template
+  validate FILE   Run bash -n on a script
+  --version       Print version
+  --help          Show this help
+USAGE
+}
+case "${1:-}" in
+  --help|-h|"") usage ;;
+  --version|-v) printf 'bashtool %s\n' "$VERSION" ;;
+  template)
+    [[ $# -eq 2 ]] || { usage >&2; exit 2; }
+    create_template "$2"
+    ;;
+  validate)
+    [[ $# -eq 2 ]] || { usage >&2; exit 2; }
+    validate_script "$2"
+    ;;
+  *) echo "Unknown command: $1" >&2; usage >&2; exit 2 ;;
+esac
